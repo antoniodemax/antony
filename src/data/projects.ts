@@ -132,6 +132,7 @@ export const projects: Project[] = [
   },
   {
     id: 'pos-supermarket',
+    image: '/projects/pos-supermarket.webp',
     title: 'POS Supermarket System',
     industry: 'Retail / Point-of-Sale',
     tagline: 'Streamlining supermarket operations with a full-stack POS',
