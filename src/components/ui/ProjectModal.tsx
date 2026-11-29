@@ -61,6 +61,15 @@ export default function ProjectModal({ project, onClose }: Props) {
             </button>
 
             <div ref={scrollRef} className="overflow-y-auto max-h-[80vh] px-6 sm:px-12 py-10">
+              {project.image && (
+                <img
+                  src={project.image}
+                  alt={`${project.title} homepage`}
+                  width={1440}
+                  height={810}
+                  className="mb-8 mt-6 aspect-[16/9] w-full rounded-xl border border-white/10 object-cover object-top"
+                />
+              )}
               <p className="text-xs uppercase tracking-[0.35em] text-accent/80 font-semibold mb-3">
                 {project.industry}
               </p>

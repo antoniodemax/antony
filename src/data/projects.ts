@@ -8,6 +8,7 @@ export interface Project {
   stack: string[]
   color: string
   gradient: string
+  // Top of the live homepage, 1440 × 810 (16:9). Projects without one go in the short list under the grid.
   image?: string
   liveUrl?: string
   caseStudyUrl?: string
@@ -19,6 +20,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'nimmi',
+    image: '/projects/nimmi.webp',
     title: 'Nimmi',
     industry: 'HealthTech / AI (2nd Overall, "Where\'s my result?" Track — Claude Impact Lab: Health, Nov 2026)',
     tagline: 'Where\'s my result? Every lab test tracked from the doctor\'s order to the patient\'s phone.',
@@ -34,6 +36,7 @@ export const projects: Project[] = [
   },
   {
     id: 'venture-route',
+    image: '/projects/venture-route.webp',
     title: 'Venture Route',
     industry: 'Venture Building / Neuro-Symbolic AI (4th Overall, 2nd in the MeTTa Track — SingularityNET × Omega × BASIX Hackathon, Oct 2026)',
     tagline: 'AI explains. MeTTa decides.',
@@ -51,6 +54,7 @@ export const projects: Project[] = [
   },
   {
     id: 'smart-fundis',
+    image: '/projects/smart-fundis.webp',
     title: 'Smart Fundis',
     industry: 'Marketplace / AI (Team project, GOMYCODE × NVIDIA "Come Build with AI" Hackathon, Sept 2026)',
     tagline: 'Kazi yako, sifa yako. Your work, your reputation.',
@@ -81,6 +85,7 @@ export const projects: Project[] = [
   },
   {
     id: 'kada-ya-moko',
+    image: '/projects/kada-ya-moko.webp',
     title: 'Kada Ya Moko',
     industry: 'Developer Tools / AI (4th Overall, 2nd Everyday Track — Claude Hackathon)',
     tagline: 'An AI coworker that sits in the middle of a developer\'s tools and holds the context',
@@ -95,6 +100,7 @@ export const projects: Project[] = [
   },
   {
     id: 'njuguna-njenga',
+    image: '/projects/njuguna-njenga.webp',
     title: "Njuguna's Portfolio",
     industry: 'Personal Brand / Portfolio',
     tagline: 'A portfolio for a senior AI engineer that shows his systems part by part',
@@ -110,6 +116,7 @@ export const projects: Project[] = [
   },
   {
     id: 'sokowise',
+    image: '/projects/sokowise.webp',
     title: 'SokoWise',
     industry: 'Fintech / SMB Operations',
     tagline: 'Simple business management for Kenyan small businesses',
@@ -132,10 +139,11 @@ export const projects: Project[] = [
     stack: ['PHP', 'PostgreSQL', 'Blade', 'Tailwind CSS', 'TypeScript'],
     color: '#10B981',
     gradient: 'from-emerald-400/30 via-green-400/20 to-slate-400/30',
-    liveUrl: 'https://github.com/flavian-jumba/POS-supermarket',
+    githubUrl: 'https://github.com/flavian-jumba/POS-supermarket',
   },
   {
     id: 'crevia',
+    image: '/projects/crevia.webp',
     title: 'Crevia',
     industry: 'B2B SaaS / Creative Economy',
     tagline: 'The all-in-one business OS for creative professionals',
@@ -146,11 +154,11 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'Framer Motion'],
     color: '#D4AF37',
     gradient: 'from-amber-400/30 via-yellow-400/20 to-stone-400/30',
-    image: '/project-crevia.png',
     liveUrl: 'https://www.crevia.app/',
   },
   {
     id: 'millux',
+    image: '/projects/millux.webp',
     title: 'Millux Collections',
     industry: 'E-Commerce / Fashion & Luxury',
     tagline: 'A premium digital storefront for a luxury fashion brand',
@@ -161,12 +169,12 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
     color: '#8B5CF6',
     gradient: 'from-violet-400/30 via-purple-400/20 to-slate-400/30',
-    image: '/millux.png',
     liveUrl: 'https://milluxcollections.vercel.app/',
   },
 
   {
     id: 'underwrld',
+    image: '/projects/underwrld.webp',
     title: 'UNDERWRLD',
     industry: 'Music Production / Creative Studio',
     tagline: 'A bold digital home for an underground music production studio',
@@ -183,6 +191,7 @@ export const projects: Project[] = [
 
   {
     id: 'simply-feminine-network',
+    image: '/projects/simply-feminine-network.webp',
     title: 'Simply Feminine Network',
     industry: 'NGO / Women Empowerment',
     tagline: 'Empowering women, advocating for social causes, and uplifting vulnerable communities through mentorship, health campaigns, and charitable outreach.',
