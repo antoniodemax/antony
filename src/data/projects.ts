@@ -71,6 +71,7 @@ export const projects: Project[] = [
   },
   {
     id: 'elimu-mtaani',
+    image: '/projects/elimu-mtaani.webp',
     title: 'Elimu Mtaani',
     industry: 'EdTech / AI (1st Place, Claude Hackathon)',
     tagline: 'AI-assisted lesson planning and self-directed learning for Kenyan CBC classrooms',
