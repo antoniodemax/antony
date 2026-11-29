@@ -17,6 +17,7 @@ export interface Award {
 // Best result first. The project name and certificate come from projects.ts.
 const entries: AwardEntry[] = [
   { projectId: 'elimu-mtaani', host: 'Claude Hackathon', position: '1st Place' },
+  { projectId: 'nimmi', host: 'Claude Impact Lab: Health', position: "2nd Overall · 'Where's my result?' Track" },
   { projectId: 'venture-route', host: 'SingularityNET × Omega × BASIX', position: '4th Overall · 2nd, MeTTa Track' },
   { projectId: 'kada-ya-moko', host: 'Claude Hackathon, Nairobi', position: '4th Overall · 2nd, Everyday Track' },
   { projectId: 'smart-fundis', host: 'GOMYCODE × NVIDIA', position: 'Participant' },

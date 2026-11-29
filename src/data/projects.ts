@@ -18,6 +18,21 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: 'nimmi',
+    title: 'Nimmi',
+    industry: 'HealthTech / AI (2nd Overall, "Where\'s my result?" Track — Claude Impact Lab: Health, Nov 2026)',
+    tagline: 'Where\'s my result? Every lab test tracked from the doctor\'s order to the patient\'s phone.',
+    problem:
+      'A hospital front desk hears "Where\'s my result?" all day, but nobody at the desk can see where a lab test actually is, so patients wait, staff phone around, and tests that stall or drop out of the flow go unnoticed.',
+    outcome:
+      'Placed 2nd overall at the Claude Impact Lab: Health hackathon by Claude Community Kenya. Built with my team for a problem set by Guru Nanak Ramgarhia Sikh Hospital, Nairobi, Nimmi tracks each lab test through seven steps, from ordered and paid to verified and ready for the patient, and flags tests that are past their turnaround time or missing. Reception, nurses, doctors, the lab, accounts, pharmacy and patients each see only what their role needs, every view and refused attempt is written to an append-only access log, and a patient opens a result with a one-time code that is stored hashed and locks after five wrong attempts. It is a proof of concept on made-up patient data, with 220+ automated tests. I created the pitch deck we presented to the judges.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Clerk', 'Prisma', 'Neon Postgres', 'NVIDIA Nemotron', 'Vitest', 'Playwright', 'Vercel'],
+    color: '#0EA5A4',
+    gradient: 'from-teal-400/30 via-cyan-400/20 to-slate-400/30',
+    liveUrl: 'https://nimmi-nanak.vercel.app/',
+    githubUrl: 'https://github.com/simpleHacker0893/Nimmi-Front-desk-outreach',
+  },
+  {
     id: 'venture-route',
     title: 'Venture Route',
     industry: 'Venture Building / Neuro-Symbolic AI (4th Overall, 2nd in the MeTTa Track — SingularityNET × Omega × BASIX Hackathon, Oct 2026)',
