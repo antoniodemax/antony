@@ -4,8 +4,8 @@
   "description": "Portfolio of Antony Peter, Full-Stack Software Engineer & Cybersecurity Analyst based in Nairobi.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050807",
-  "theme_color": "#050807",
+  "background_color": "#F4F4F1",
+  "theme_color": "#F4F4F1",
   "icons": [
     {
       "src": "/icon-192.png",

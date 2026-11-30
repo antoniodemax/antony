@@ -5,9 +5,9 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="preload" as="image" type="image/webp" href="/portrait.webp" fetchpriority="high" />
-    <link rel="preload" as="image" type="image/webp" href="/logo.webp" />
+    <link rel="preload" as="image" type="image/webp" href="/logo-light.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#F4F4F1" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="canonical" href="%VITE_SITE_URL%/" />
@@ -78,9 +78,30 @@
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <!-- Opening screen: painted before any JavaScript loads, removed by src/utils/splash.ts.
+         If the app never starts (bad connection, blocked script) it offers a reload instead of hanging. -->
+    <style>
+      #splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#F4F4F1;transition:opacity .4s ease}
+      #splash.splash-out{opacity:0;pointer-events:none}
+      #splash img{width:min(64vw,300px);height:auto;animation:splash-in .7s ease both}
+      #splash a{display:none;font:600 15px/1 Inter,system-ui,sans-serif;color:#fff;background:#3F7D0E;padding:14px 26px;border-radius:999px;text-decoration:none}
+      #splash.splash-stuck a{display:inline-block}
+      @keyframes splash-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+      @media (prefers-reduced-motion:reduce){#splash img{animation:none}}
+    </style>
+    <div id="splash">
+      <img src="/logo-light.webp" width="389" height="69" alt="Antony Peter" />
+      <a href="/">Reload</a>
+    </div>
+    <script>
+      setTimeout(function () {
+        var splash = document.getElementById('splash')
+        if (splash) splash.classList.add('splash-stuck')
+      }, 12000)
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
