@@ -51,7 +51,7 @@ export default function Footer() {
                 </a>
               <div>
                 <p className="text-sm font-semibold text-ink">Antony Peter</p>
-                <p className="text-xs text-muted">Senior Full-Stack Software Engineer</p>
+                <p className="text-xs text-muted">Full-Stack Software Engineer</p>
               </div>
             </div>
 

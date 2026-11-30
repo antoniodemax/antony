@@ -7,7 +7,7 @@ export default function AuthorCard() {
         <img src="/antony.jpg" alt="Antony Peter" className="h-16 w-16 rounded-full object-cover" />
         <div>
           <p className="text-base font-semibold text-ink">Antony Peter</p>
-          <p className="text-sm text-muted">Senior Full-Stack Software Engineer</p>
+          <p className="text-sm text-muted">Full-Stack Software Engineer</p>
         </div>
       </div>
       <p className="mt-4 text-sm leading-7 text-muted">I write about building products, architecture, AI systems and developer-led growth. My writing is focused on practical decisions, engineering strategy and real-world delivery at scale.</p>
