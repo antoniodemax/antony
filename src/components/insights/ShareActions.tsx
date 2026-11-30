@@ -32,7 +32,7 @@ export default function ShareActions({ url, title }: Props) {
         href={shareUrls.linkedin(url, title)}
         target="_blank"
         rel="noreferrer"
-        className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white transition hover:border-accent hover:bg-white/10"
+        className="flex items-center gap-2 rounded-2xl border border-ink/10 bg-ink/5 px-4 py-3 text-sm text-ink transition hover:border-accent hover:bg-ink/10"
       >
         <FaLinkedinIn size={16} />
         <span>LinkedIn</span>
@@ -41,7 +41,7 @@ export default function ShareActions({ url, title }: Props) {
         href={shareUrls.x(url, title)}
         target="_blank"
         rel="noreferrer"
-        className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white transition hover:border-accent hover:bg-white/10"
+        className="flex items-center gap-2 rounded-2xl border border-ink/10 bg-ink/5 px-4 py-3 text-sm text-ink transition hover:border-accent hover:bg-ink/10"
       >
         <FaTwitter size={16} />
         <span>X</span>
@@ -50,7 +50,7 @@ export default function ShareActions({ url, title }: Props) {
         href={shareUrls.whatsapp(url, title)}
         target="_blank"
         rel="noreferrer"
-        className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white transition hover:border-accent hover:bg-white/10"
+        className="flex items-center gap-2 rounded-2xl border border-ink/10 bg-ink/5 px-4 py-3 text-sm text-ink transition hover:border-accent hover:bg-ink/10"
       >
         <FaWhatsapp size={16} />
         <span>WhatsApp</span>
@@ -58,7 +58,7 @@ export default function ShareActions({ url, title }: Props) {
       <button
         type="button"
         onClick={copyLink}
-        className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white transition hover:border-accent hover:bg-white/10"
+        className="flex items-center gap-2 rounded-2xl border border-ink/10 bg-ink/5 px-4 py-3 text-sm text-ink transition hover:border-accent hover:bg-ink/10"
       >
         <Copy size={16} />
         <span>{copied ? 'Copied' : 'Copy link'}</span>

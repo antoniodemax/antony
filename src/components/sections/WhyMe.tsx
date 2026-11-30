@@ -74,7 +74,7 @@ export default function WhyMe() {
               <div className="w-10 h-10 rounded-xl bg-accent/10 group-hover:bg-accent/15 flex items-center justify-center mb-4 transition-colors duration-300">
                 <Icon size={18} className="text-accent" />
               </div>
-              <h3 className="text-base font-semibold text-white mb-2">{title}</h3>
+              <h3 className="text-base font-semibold text-ink mb-2">{title}</h3>
               <p className="text-sm text-muted leading-relaxed">{description}</p>
             </motion.div>
           ))}

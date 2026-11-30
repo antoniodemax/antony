@@ -3,12 +3,19 @@ import { SiGithub, SiGmail } from 'react-icons/si'
 import { FaLinkedinIn, FaWhatsapp, FaInstagram } from 'react-icons/fa'
 import LegalModal, { type LegalDoc } from '../ui/LegalModal'
 
+// Each link wears its brand's own colours, the way the app icons look.
 const socials = [
-  { icon: SiGithub,      href: 'https://github.com/antoniodemax',                   label: 'GitHub',    color: '#ffffff' },
-  { icon: FaLinkedinIn, href: 'https://www.linkedin.com/in/antony-peter-96318a338', label: 'LinkedIn',  color: '#0A66C2' },
-  { icon: FaWhatsapp,   href: 'https://wa.me/254741052614',                         label: 'WhatsApp',  color: '#25D366' },
-  { icon: FaInstagram,  href: 'https://www.instagram.com/',                         label: 'Instagram', color: '#E1306C' },
-  { icon: SiGmail,      href: 'mailto:antonypeter.dev@gmail.com',                   label: 'Email',     color: '#EA4335' },
+  { icon: SiGithub,     href: 'https://github.com/antoniodemax',                    label: 'GitHub',    background: '#FFFFFF', color: '#181717' },
+  { icon: FaLinkedinIn, href: 'https://www.linkedin.com/in/antony-peter-96318a338', label: 'LinkedIn',  background: '#0A66C2', color: '#FFFFFF' },
+  { icon: FaWhatsapp,   href: 'https://wa.me/254741052614',                         label: 'WhatsApp',  background: '#25D366', color: '#FFFFFF' },
+  {
+    icon: FaInstagram,
+    href: 'https://www.instagram.com/antonypeter_ke/',
+    label: 'Instagram',
+    background: 'radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%)',
+    color: '#FFFFFF',
+  },
+  { icon: SiGmail,      href: 'mailto:antonypeter.dev@gmail.com',                   label: 'Email',     background: '#FFFFFF', color: '#EA4335' },
 ]
 
 const legalLinks: { label: string; doc: LegalDoc }[] = [
@@ -22,7 +29,7 @@ export default function Footer() {
 
   return (
     <>
-      <footer className="border-t border-accent/20 bg-bg">
+      <footer className="theme-ink border-t border-accent/20 bg-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-4">
@@ -43,7 +50,7 @@ export default function Footer() {
                   />
                 </a>
               <div>
-                <p className="text-sm font-semibold text-white">Antony Peter</p>
+                <p className="text-sm font-semibold text-ink">Antony Peter</p>
                 <p className="text-xs text-muted">Senior Full-Stack Software Engineer</p>
               </div>
             </div>
@@ -53,16 +60,17 @@ export default function Footer() {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 justify-center">
-              {socials.map(({ icon: Icon, href, label, color }) => (
+              {socials.map(({ icon: Icon, href, label, background, color }) => (
                 <a
                   key={label}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="flex h-11 w-11 items-center justify-center rounded-3xl border border-accent/20 bg-white/5 text-white transition-all duration-200 hover:border-accent/30 hover:text-accent"
+                  style={{ background, color }}
+                  className="flex h-11 w-11 items-center justify-center rounded-full transition-transform duration-200 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg motion-reduce:transform-none"
                 >
-                  <Icon size={16} style={{ color }} />
+                  <Icon size={16} aria-hidden="true" />
                 </a>
               ))}
             </div>

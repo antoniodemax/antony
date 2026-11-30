@@ -19,7 +19,7 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
 
       <div className="flex flex-col flex-1 p-8 gap-6 z-10 relative">
         <div className="space-y-3">
-          <h3 className="text-2xl font-semibold text-white tracking-[-0.03em] group-hover:text-accent transition-colors duration-300">
+          <h3 className="text-2xl font-semibold text-ink tracking-[-0.03em] group-hover:text-accent transition-colors duration-300">
             {service.title}
           </h3>
           <p className="text-sm text-muted leading-relaxed min-h-[3.5rem]">{service.description}</p>
@@ -69,7 +69,7 @@ export default function Services() {
         <div className="mb-8 rounded-[2rem] glass-surface px-6 py-6 sm:px-8 sm:py-8">
           <div className="max-w-4xl mx-auto">
             <p className="text-xs uppercase tracking-[0.35em] text-accent font-semibold">Our Approach</p>
-            <p className="mt-4 text-base sm:text-lg text-white/90 leading-relaxed max-w-3xl">
+            <p className="mt-4 text-base sm:text-lg text-ink/90 leading-relaxed max-w-3xl">
               We focus on understanding your needs and delivering tailored solutions that meet your goals.
             </p>
           </div>
@@ -103,7 +103,7 @@ export default function Services() {
             <a
               href="#contact"
               onClick={e => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
-              className="text-accent font-semibold hover:text-white"
+              className="text-accent font-semibold hover:text-ink"
             >
               Book a consultation
             </a>.

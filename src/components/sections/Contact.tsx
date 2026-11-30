@@ -12,6 +12,7 @@ const EJS_SERVICE  = 'service_rui097h'
 const EJS_TEMPLATE = 'template_ibahavl'
 const EJS_KEY      = '-zTzuJ4lAOrxF-uzn'
 
+// Each channel wears its brand's own colours: `bg` fills the badge, `color` is the glyph.
 const channels = [
   {
     icon: SiGmail,
@@ -19,39 +20,39 @@ const channels = [
     value: 'antonypeter.dev@gmail.com',
     href: 'mailto:antonypeter.dev@gmail.com',
     color: '#EA4335',
-    bg: 'rgba(234,67,53,0.12)',
+    bg: '#FFFFFF',
   },
   {
     icon: FaLinkedinIn,
     label: 'LinkedIn',
     value: 'antony-peter-96318a338',
     href: 'https://www.linkedin.com/in/antony-peter-96318a338',
-    color: '#0A66C2',
-    bg: 'rgba(10,102,194,0.12)',
+    color: '#FFFFFF',
+    bg: '#0A66C2',
   },
   {
     icon: SiGithub,
     label: 'GitHub',
     value: '@antoniodemax',
     href: 'https://github.com/antoniodemax',
-    color: '#ffffff',
-    bg: 'rgba(255,255,255,0.08)',
+    color: '#FFFFFF',
+    bg: '#181717',
   },
   {
     icon: FaWhatsapp,
     label: 'WhatsApp',
     value: '+254 741 052 614',
     href: 'https://wa.me/254741052614',
-    color: '#25D366',
-    bg: 'rgba(37,211,102,0.12)',
+    color: '#FFFFFF',
+    bg: '#25D366',
   },
   {
     icon: FaInstagram,
     label: 'Instagram',
-    value: '@antony.peter',
-    href: 'https://www.instagram.com/',
-    color: '#E1306C',
-    bg: 'rgba(225,48,108,0.12)',
+    value: '@antonypeter_ke',
+    href: 'https://www.instagram.com/antonypeter_ke/',
+    color: '#FFFFFF',
+    bg: 'radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%)',
   },
 ]
 
@@ -92,7 +93,6 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-24 md:py-32 relative overflow-hidden">
-      <div className="absolute inset-0 hero-decor opacity-50" />
       <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/90 to-transparent" />
       <div className="absolute right-24 top-24 h-80 w-80 rounded-full bg-accent/10 blur-3xl opacity-50" />
 
@@ -114,7 +114,7 @@ export default function Contact() {
             transition={{ duration: 0.7, ease: 'easeOut' }}
             className="space-y-4 rounded-[2rem] glass-surface p-6 sm:p-8"
           >
-            <p className="text-sm font-semibold text-white mb-6">Reach Me Directly</p>
+            <p className="text-sm font-semibold text-ink mb-6">Reach Me Directly</p>
             {channels.map(({ icon: Icon, label, value, href, color, bg }, i) => (
               <motion.a
                 key={label}
@@ -126,17 +126,17 @@ export default function Contact() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 whileHover={{ x: 4 }}
-                className="group flex items-center gap-3 rounded-3xl border border-white/10 bg-bg/80 px-4 sm:px-5 py-3 sm:py-4 text-white transition-all duration-200 hover:border-accent/20 hover:bg-white/10"
+                className="group flex items-center gap-3 rounded-3xl border border-ink/10 bg-bg/80 px-4 sm:px-5 py-3 sm:py-4 text-ink transition-all duration-200 hover:border-accent/20 hover:bg-ink/10"
               >
-                <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-3xl" style={{ background: bg }}>
+                <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-ink/10" style={{ background: bg }}>
                   <Icon size={16} className="sm:size-18" style={{ color }} />
                 </div>
                 <div className="flex-1">
                   <p className="text-xs uppercase tracking-[0.3em] text-muted/70">{label}</p>
-                  <p className="text-sm font-medium text-white">{value}</p>
+                  <p className="text-sm font-medium text-ink">{value}</p>
                 </div>
                 <ArrowRight
-                  size={16} className="shrink-0 text-muted transition-colors duration-200 group-hover:text-white"
+                  size={16} className="shrink-0 text-muted transition-colors duration-200 group-hover:text-ink"
                 />
               </motion.a>
             ))}
@@ -165,11 +165,11 @@ export default function Contact() {
                   <Send size={20} />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-lg font-semibold text-white">Message received.</p>
+                  <p className="text-lg font-semibold text-ink">Message received.</p>
                   <p className="text-sm text-muted">I'll be in touch within 24 hours.</p>
                 </div>
-                <div className="w-full border-t border-white/10 pt-6 space-y-3">
-                  <p className="text-sm text-white/80 font-medium">Want to fast-track your project?</p>
+                <div className="w-full border-t border-ink/10 pt-6 space-y-3">
+                  <p className="text-sm text-ink/80 font-medium">Want to fast-track your project?</p>
                   <p className="text-xs text-muted">Skip the back-and-forth — book a free 30-minute call and let's scope it together.</p>
                   <Button
                     as="button"
@@ -199,7 +199,7 @@ export default function Contact() {
                       placeholder="Enter your full name"
                       value={form.name}
                       onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                      className="w-full rounded-3xl border border-white/10 bg-surface px-4 py-3 text-sm text-white placeholder-muted/40 focus:outline-none focus:border-accent/40 focus:ring-2 focus:ring-accent/10 transition-all duration-200"
+                      className="w-full rounded-3xl border border-ink/10 bg-surface px-4 py-3 text-sm text-ink placeholder-muted/40 focus:outline-none focus:border-accent/40 focus:ring-2 focus:ring-accent/10 transition-all duration-200"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -213,7 +213,7 @@ export default function Contact() {
                       placeholder="name@company.com"
                       value={form.email}
                       onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                      className="w-full rounded-3xl border border-white/10 bg-surface px-4 py-3 text-sm text-white placeholder-muted/40 focus:outline-none focus:border-accent/40 focus:ring-2 focus:ring-accent/10 transition-all duration-200"
+                      className="w-full rounded-3xl border border-ink/10 bg-surface px-4 py-3 text-sm text-ink placeholder-muted/40 focus:outline-none focus:border-accent/40 focus:ring-2 focus:ring-accent/10 transition-all duration-200"
                     />
                   </div>
                 </div>
@@ -228,7 +228,7 @@ export default function Contact() {
                     placeholder="Company name (optional)"
                     value={form.company}
                     onChange={e => setForm(f => ({ ...f, company: e.target.value }))}
-                    className="w-full rounded-3xl border border-white/10 bg-surface px-4 py-3 text-sm text-white placeholder-muted/40 focus:outline-none focus:border-accent/40 focus:ring-2 focus:ring-accent/10 transition-all duration-200"
+                    className="w-full rounded-3xl border border-ink/10 bg-surface px-4 py-3 text-sm text-ink placeholder-muted/40 focus:outline-none focus:border-accent/40 focus:ring-2 focus:ring-accent/10 transition-all duration-200"
                   />
                 </div>
 
@@ -243,7 +243,7 @@ export default function Contact() {
                     placeholder="Describe your project, business goals, required features, preferred timeline, and any additional details that will help me understand your requirements."
                     value={form.message}
                     onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
-                    className="w-full rounded-3xl border border-white/10 bg-surface px-4 py-3 text-sm text-white placeholder-muted/40 focus:outline-none focus:border-accent/40 focus:ring-2 focus:ring-accent/10 transition-all duration-200 resize-none"
+                    className="w-full rounded-3xl border border-ink/10 bg-surface px-4 py-3 text-sm text-ink placeholder-muted/40 focus:outline-none focus:border-accent/40 focus:ring-2 focus:ring-accent/10 transition-all duration-200 resize-none"
                   />
                 </div>
 

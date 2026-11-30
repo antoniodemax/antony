@@ -10,7 +10,7 @@ export default function TableOfContents({ headings, activeId, onSelect }: Props)
   if (!headings.length) return null
 
   return (
-    <nav className="toc-card p-6 rounded-3xl border border-white/10 bg-surface/80 backdrop-blur-lg" aria-label="Table of contents">
+    <nav className="toc-card p-6 rounded-3xl border border-ink/10 bg-surface/80 backdrop-blur-lg" aria-label="Table of contents">
       <p className="text-xs font-semibold uppercase tracking-[0.3em] text-muted mb-4">On this page</p>
       <ul className="space-y-3">
         {headings.map(heading => (
@@ -18,7 +18,7 @@ export default function TableOfContents({ headings, activeId, onSelect }: Props)
             <button
               type="button"
               onClick={() => onSelect(heading.id)}
-              className={`toc-link text-left w-full ${activeId === heading.id ? 'text-white font-semibold' : 'text-muted hover:text-white'}`}
+              className={`toc-link text-left w-full ${activeId === heading.id ? 'text-ink font-semibold' : 'text-muted hover:text-ink'}`}
             >
               {heading.text}
             </button>

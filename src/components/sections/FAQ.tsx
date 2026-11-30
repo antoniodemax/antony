@@ -60,17 +60,17 @@ function FAQItem({ q, a, index }: { q: string; a: string; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-30px' }}
       transition={{ duration: 0.5, delay: index * 0.07 }}
-      className="border-b border-white/5 last:border-0"
+      className="border-b border-ink/5 last:border-0"
     >
       <button
         onClick={() => setOpen(v => !v)}
         className="w-full flex items-start justify-between gap-4 py-5 text-left group"
         aria-expanded={open}
       >
-        <span className="text-sm sm:text-base font-medium text-white group-hover:text-accent transition-colors duration-200">
+        <span className="text-sm sm:text-base font-medium text-ink group-hover:text-accent transition-colors duration-200">
           {q}
         </span>
-        <span className="w-6 h-6 rounded-full border border-white/10 flex items-center justify-center flex-shrink-0 mt-0.5 text-muted group-hover:border-accent/40 group-hover:text-accent transition-all duration-200">
+        <span className="w-6 h-6 rounded-full border border-ink/10 flex items-center justify-center flex-shrink-0 mt-0.5 text-muted group-hover:border-accent/40 group-hover:text-accent transition-all duration-200">
           {open ? <Minus size={12} /> : <Plus size={12} />}
         </span>
       </button>

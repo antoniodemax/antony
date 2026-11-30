@@ -31,7 +31,7 @@ export default function SectionHeader({
       </motion.div>
 
       <motion.h2
-        className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-white leading-tight max-w-3xl"
+        className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.03em] text-ink leading-tight max-w-3xl"
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}

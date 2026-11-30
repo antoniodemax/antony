@@ -4,29 +4,33 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#050807',
-        surface: '#0B100E',
-        card: '#0B100E',
+        // Every colour reads a CSS variable (see src/index.css) so a subtree
+        // can switch palette by adding the `theme-ink` class.
+        bg: 'rgb(var(--bg) / <alpha-value>)',
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        card: 'rgb(var(--surface) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        muted: 'rgb(var(--muted) / <alpha-value>)',
         accent: {
-          DEFAULT: '#8FCB9B',
-          light: '#A7DDB2',
-          dark: '#3F8F63',
+          DEFAULT: 'rgb(var(--accent) / <alpha-value>)',
+          light: 'rgb(var(--accent-light) / <alpha-value>)',
+          dark: 'rgb(var(--accent-dark) / <alpha-value>)',
         },
-        muted: '#6FAF88',
-        border: 'rgba(255,255,255,0.07)',
-        accentBorder: 'rgba(143,203,155,0.20)',
-        accentBorderHover: 'rgba(143,203,155,0.35)',
+        border: 'rgb(var(--ink) / 0.10)',
+        accentBorder: 'rgb(var(--accent) / 0.25)',
+        accentBorderHover: 'rgb(var(--accent) / 0.45)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
       },
       boxShadow: {
-        card: '0 24px 80px rgba(0, 0, 0, 0.22)',
-        glow: '0 0 60px rgba(143,203,155,0.18)',
-        accent: '0 24px 80px rgba(143,203,155,0.12)',
+        card: '0 24px 60px -28px rgb(38 48 20 / 0.28)',
+        glow: '0 0 60px rgb(var(--accent) / 0.18)',
+        accent: '0 24px 80px rgb(var(--accent) / 0.12)',
       },
       keyframes: {
         float: {

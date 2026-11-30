@@ -83,7 +83,7 @@ export default function Insights() {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.6, delay: i * 0.1 }}
               onClick={() => navigateTo(`/insights/${article.slug}`)}
-              className="group flex flex-col bg-card border border-white/5 rounded-2xl overflow-hidden hover:border-white/10 transition-all duration-300 cursor-pointer"
+              className="group flex flex-col bg-card border border-ink/5 rounded-2xl overflow-hidden hover:border-ink/10 transition-all duration-300 cursor-pointer"
             >
               {/* Image */}
               <div className={`relative h-36 bg-gradient-to-br ${article.gradient}`}>
@@ -116,7 +116,7 @@ export default function Insights() {
                   {article.date}
                 </div>
 
-                <h3 className="text-sm font-semibold text-white leading-snug group-hover:text-accent transition-colors duration-200">
+                <h3 className="text-sm font-semibold text-ink leading-snug group-hover:text-accent transition-colors duration-200">
                   {article.title}
                 </h3>
 

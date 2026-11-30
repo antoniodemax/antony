@@ -80,12 +80,12 @@ export default function Navigation() {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: 'easeOut' }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'bg-bg/80 backdrop-blur-xl border-b border-white/5' : 'bg-transparent'
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300 ${
+          scrolled ? 'border-ink/10 bg-bg/85 backdrop-blur-xl' : 'border-transparent bg-transparent'
         }`}
       >
-        <div ref={containerRef} className="w-full px-6 sm:px-10 lg:px-16">
-          <div className="flex items-center h-24">
+        <div ref={containerRef} className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center h-20">
 
             {/* Logo — always hard left */}
             <a
@@ -96,12 +96,12 @@ export default function Navigation() {
               aria-label="Antony Peter — Home"
             >
               <img
-                src="/logo.webp"
-                width={432}
-                height={288}
+                src="/logo-light.webp"
+                width={389}
+                height={69}
                 decoding="async"
                 alt="Antony Peter"
-                className="h-20 lg:h-24 w-auto object-contain brightness-110 transition-opacity duration-200 hover:opacity-90"
+                className="h-8 sm:h-9 w-auto object-contain transition-opacity duration-200 hover:opacity-80"
               />
             </a>
 
@@ -109,10 +109,10 @@ export default function Navigation() {
             <div
               ref={measureRef}
               aria-hidden="true"
-              className="absolute invisible pointer-events-none flex items-center gap-10 text-[11px] sm:text-xs font-medium tracking-[0.2em]"
+              className="absolute invisible pointer-events-none flex items-center gap-9 text-[15px] font-medium"
             >
               {navLinks.map(link => (
-                <span key={link.href} className="text-[11px] sm:text-xs font-medium tracking-[0.2em] whitespace-nowrap">
+                <span key={link.href} className="whitespace-nowrap">
                   {link.label}
                 </span>
               ))}
@@ -120,19 +120,19 @@ export default function Navigation() {
 
             {/* Desktop nav links — absolutely centered, hidden when compact */}
             {!compact && (
-              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-8 sm:gap-10">
+              <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-9">
                 {navLinks.map(link => (
                   <a
                     key={link.href}
                     href={link.href}
                     onClick={e => { e.preventDefault(); handleNavClick(link.href) }}
-                    className={`relative text-[11px] sm:text-xs lg:text-sm font-semibold tracking-[0.18em] transition-colors duration-200 whitespace-nowrap ${
-                      activeSection === link.href ? 'text-accent' : 'text-muted hover:text-accent-light'
+                    className={`relative py-2 text-[15px] font-medium transition-colors duration-200 whitespace-nowrap ${
+                      activeSection === link.href ? 'text-accent' : 'text-ink/80 hover:text-ink'
                     }`}
                   >
                     {link.label}
                     <span
-                      className={`absolute left-1/2 top-full h-[2px] w-8 -translate-x-1/2 rounded-full transition-all duration-300 ${
+                      className={`absolute left-1/2 top-full h-[2px] w-5 -translate-x-1/2 rounded-full transition-all duration-300 ${
                         activeSection === link.href ? 'bg-accent opacity-100' : 'bg-transparent opacity-0'
                       }`}
                     />
@@ -144,12 +144,12 @@ export default function Navigation() {
             {/* Right side — CTA or hamburger */}
             <div className="ml-auto flex items-center">
               {!compact ? (
-                <Button size="sm" variant="secondary" onClick={() => setBookingOpen(true)}>
+                <Button size="sm" variant="primary" onClick={() => setBookingOpen(true)}>
                   Book a Consultation
                 </Button>
               ) : (
                 <button
-                  className="p-2 text-white hover:text-white/70 transition-colors"
+                  className="p-2 text-ink hover:text-ink/70 transition-colors"
                   onClick={() => setMobileOpen(v => !v)}
                   aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
                 >
@@ -181,7 +181,7 @@ export default function Navigation() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05 }}
                   onClick={e => { e.preventDefault(); handleNavClick(link.href) }}
-                  className="py-5 text-lg font-medium text-white border-b border-white/5 tracking-wide"
+                  className="py-5 text-lg font-medium text-ink border-b border-ink/5 tracking-wide"
                 >
                   {link.label}
                 </motion.a>

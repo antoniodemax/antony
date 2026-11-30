@@ -52,7 +52,7 @@ export default function TechStack() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: i * 0.04 }}
                 whileHover={{ scale: 1.03, y: -2 }}
-                className="rounded-full border border-accent/20 bg-bg/70 px-4 py-3 text-center text-sm font-semibold text-white shadow-card transition-all duration-200"
+                className="rounded-full border border-accent/20 bg-bg/70 px-4 py-3 text-center text-sm font-semibold text-ink shadow-card transition-all duration-200"
               >
                 {item.name}
               </motion.div>

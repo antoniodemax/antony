@@ -101,10 +101,10 @@ export default function InstallPrompt() {
               width={44}
               height={44}
               alt=""
-              className="h-11 w-11 flex-shrink-0 rounded-[10px] border border-white/10"
+              className="h-11 w-11 flex-shrink-0 rounded-[10px] border border-ink/10"
             />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold text-white">Install the app</p>
+              <p className="text-sm font-semibold text-ink">Install the app</p>
               {installEvent ? (
                 <p className="text-xs text-muted">Add my portfolio to your home screen.</p>
               ) : (
@@ -123,7 +123,7 @@ export default function InstallPrompt() {
               type="button"
               onClick={dismiss}
               aria-label="Dismiss install prompt"
-              className="flex-shrink-0 rounded-md p-2 text-muted transition-colors hover:text-white"
+              className="flex-shrink-0 rounded-md p-2 text-muted transition-colors hover:text-ink"
             >
               <X className="h-4 w-4" />
             </button>

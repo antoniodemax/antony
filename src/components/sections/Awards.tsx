@@ -34,7 +34,7 @@ export default function Awards() {
               </>
             }
           >
-          <ul className="divide-y divide-white/5 border-t border-white/[0.07] px-5 pb-5 sm:px-7">
+          <ul className="divide-y divide-ink/5 border-t border-ink/[0.07] px-5 pb-5 sm:px-7">
             {awards.map(({ id, project, host, position, certificateUrl }) => (
               <li
                 key={id}
@@ -45,9 +45,9 @@ export default function Awards() {
                     <Award size={16} className="text-accent" />
                   </div>
                   <div>
-                    <p className="text-sm sm:text-base font-semibold text-white">{position}</p>
+                    <p className="text-sm sm:text-base font-semibold text-ink">{position}</p>
                     <p className="mt-1 text-sm text-muted">
-                      <span className="text-white/90">{project}</span>
+                      <span className="text-ink/90">{project}</span>
                       <span className="mx-2 text-accent/50">·</span>
                       {host}
                     </p>
@@ -59,7 +59,7 @@ export default function Awards() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`View ${project} hackathon certificate (opens in a new tab)`}
-                    className="inline-flex flex-shrink-0 items-center gap-1.5 self-start rounded-full border border-white/10 bg-bg/70 px-4 py-2 text-xs font-semibold text-white transition-all duration-200 hover:border-accent/20 hover:text-accent sm:self-auto"
+                    className="inline-flex flex-shrink-0 items-center gap-1.5 self-start rounded-full border border-ink/10 bg-bg/70 px-4 py-2 text-xs font-semibold text-ink transition-all duration-200 hover:border-accent/20 hover:text-accent sm:self-auto"
                   >
                     <Award size={12} />
                     Certificate

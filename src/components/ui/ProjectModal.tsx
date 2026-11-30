@@ -35,7 +35,7 @@ export default function ProjectModal({ project, onClose }: Props) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[200] bg-black/85 backdrop-blur-md flex items-start justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-[200] bg-ink/40 backdrop-blur-md flex items-start justify-center p-4 sm:p-8"
           onClick={e => { if (e.target === e.currentTarget) onClose() }}
         >
           <motion.div
@@ -47,14 +47,14 @@ export default function ProjectModal({ project, onClose }: Props) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="relative w-full max-w-3xl bg-[#0a0a0a] border border-white/8 rounded-2xl shadow-2xl mt-8 overflow-hidden"
+            className="relative w-full max-w-3xl bg-surface border border-ink/8 rounded-2xl shadow-2xl mt-8 overflow-hidden"
           >
             <div className="h-[2px] w-full bg-gradient-to-r from-accent/80 via-accent to-accent/20" />
 
             <button
               ref={closeRef}
               onClick={onClose}
-              className="absolute top-5 right-5 w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-center text-muted hover:text-white transition-all duration-200 z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+              className="absolute top-5 right-5 w-8 h-8 rounded-lg bg-ink/5 hover:bg-ink/10 flex items-center justify-center text-muted hover:text-ink transition-all duration-200 z-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
               aria-label="Close project details"
             >
               <X size={16} />
@@ -67,16 +67,16 @@ export default function ProjectModal({ project, onClose }: Props) {
                   alt={`${project.title} homepage`}
                   width={1440}
                   height={810}
-                  className="mb-8 mt-6 aspect-[16/9] w-full rounded-xl border border-white/10 object-cover object-top"
+                  className="mb-8 mt-6 aspect-[16/9] w-full rounded-xl border border-ink/10 object-cover object-top"
                 />
               )}
               <p className="text-xs uppercase tracking-[0.35em] text-accent/80 font-semibold mb-3">
                 {project.industry}
               </p>
-              <h2 id="project-modal-title" className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3 pr-10">
+              <h2 id="project-modal-title" className="text-2xl sm:text-3xl font-bold text-ink tracking-tight mb-3 pr-10">
                 {project.title}
               </h2>
-              <p className="text-white/90 font-medium text-base sm:text-lg leading-relaxed mb-10">
+              <p className="text-ink/90 font-medium text-base sm:text-lg leading-relaxed mb-10">
                 {project.tagline}
               </p>
 
@@ -99,7 +99,7 @@ export default function ProjectModal({ project, onClose }: Props) {
               </div>
 
               {(project.liveUrl || project.githubUrl || project.eventUrl || project.certificateUrl) && (
-                <div className="flex flex-wrap items-center gap-4 border-t border-white/10 pt-8">
+                <div className="flex flex-wrap items-center gap-4 border-t border-ink/10 pt-8">
                   {project.liveUrl && (
                     <Button
                       as="a"
@@ -163,7 +163,7 @@ export default function ProjectModal({ project, onClose }: Props) {
               )}
             </div>
 
-            <div className="h-8 bg-gradient-to-t from-[#0a0a0a] to-transparent pointer-events-none" />
+            <div className="h-8 bg-gradient-to-t from-surface to-transparent pointer-events-none" />
           </motion.div>
         </motion.div>
       )}

@@ -28,7 +28,7 @@ function placementOf(id: string) {
 }
 
 const linkClass =
-  'inline-flex items-center gap-1.5 rounded-full border border-white/10 px-4 py-2 text-xs font-semibold text-white transition-colors duration-200 hover:border-accent/40 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60'
+  'inline-flex items-center gap-1.5 rounded-full border border-ink/10 px-4 py-2 text-xs font-semibold text-ink transition-colors duration-200 hover:border-accent/40 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60'
 
 function ProjectLinks({ project }: { project: Project }) {
   return (
@@ -65,29 +65,24 @@ function ProjectLinks({ project }: { project: Project }) {
 
 interface CardProps {
   project: Project
-  // 'lead' is the full-width opener. 'wide' closes the grid when a card would otherwise sit alone on the last row:
-  // it takes the full width with the screenshot beside the text.
-  size?: 'lead' | 'wide' | 'regular'
+  // True when the card would sit alone on the last row: it stays one column wide and is centred.
+  alone?: boolean
   onOpen: (project: Project) => void
 }
 
-function ProjectCard({ project, size = 'regular', onOpen }: CardProps) {
-  const lead = size === 'lead'
-  const wide = size === 'wide'
+function ProjectCard({ project, alone = false, onOpen }: CardProps) {
   const domain = domainOf(project.liveUrl)
   const placement = placementOf(project.id)
 
   return (
     <article
       onClick={() => onOpen(project)}
-      className={`group cursor-pointer ${lead ? 'lg:col-span-2' : ''} ${
-        wide ? 'lg:col-span-2 lg:grid lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-12' : ''
-      }`}
+      className={`group cursor-pointer ${alone ? 'lg:col-span-2 lg:mx-auto lg:w-[calc(50%-1rem)]' : ''}`}
     >
       {/* The screenshot sits in a plain window frame: address on the left, hackathon result on the right. */}
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-surface transition-colors duration-300 group-hover:border-accent/40">
-        <div className="flex h-10 items-center justify-between gap-4 border-b border-white/[0.07] px-4">
-          <span className="flex min-w-0 items-center gap-2 text-xs text-white/50">
+      <div className="overflow-hidden rounded-2xl border border-ink/10 bg-surface transition-colors duration-300 group-hover:border-accent/40">
+        <div className="flex h-10 items-center justify-between gap-4 border-b border-ink/[0.07] px-4">
+          <span className="flex min-w-0 items-center gap-2 text-xs text-ink/50">
             <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent" aria-hidden="true" />
             <span className="truncate">{domain ?? project.title}</span>
           </span>
@@ -112,13 +107,11 @@ function ProjectCard({ project, size = 'regular', onOpen }: CardProps) {
       </div>
 
       <div
-        className={`mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-8 ${
-          wide ? 'lg:mt-0 lg:flex-col lg:justify-start lg:gap-5' : ''
-        }`}
+        className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-8"
       >
         <div className="min-w-0">
           <h3
-            className={`font-semibold tracking-[-0.02em] text-white ${lead || wide ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'}`}
+            className="font-semibold tracking-[-0.02em] text-ink text-xl sm:text-2xl"
           >
             <button
               type="button"
@@ -132,7 +125,7 @@ function ProjectCard({ project, size = 'regular', onOpen }: CardProps) {
               {project.title}
             </button>
           </h3>
-          <p className={`mt-1.5 max-w-[60ch] leading-relaxed text-muted ${lead || wide ? 'text-base' : 'text-sm'}`}>
+          <p className="mt-1.5 max-w-[60ch] text-sm leading-relaxed text-muted">
             {project.tagline}
           </p>
         </div>
@@ -165,7 +158,7 @@ export default function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.3 }}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-accent uppercase tracking-[0.35em] transition-colors duration-200 hover:text-white"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-accent uppercase tracking-[0.35em] transition-colors duration-200 hover:text-ink"
           >
             Start a project <ArrowRight size={14} />
           </motion.a>
@@ -176,7 +169,7 @@ export default function Projects() {
             <ProjectCard
               key={project.id}
               project={project}
-              size={i === 0 ? 'lead' : i === shown.length - 1 && shown.length % 2 === 0 ? 'wide' : 'regular'}
+              alone={i === shown.length - 1 && shown.length % 2 === 1}
               onOpen={setActive}
             />
           ))}
@@ -184,8 +177,8 @@ export default function Projects() {
 
         {listed.length > 0 && (
           <div className="mt-20">
-            <h3 className="text-sm font-semibold text-white/70">More work, without a public site</h3>
-            <ul className="mt-4 divide-y divide-white/[0.07] border-y border-white/[0.07]">
+            <h3 className="text-sm font-semibold text-ink/70">More work, without a public site</h3>
+            <ul className="mt-4 divide-y divide-ink/[0.07] border-y border-ink/[0.07]">
               {listed.map(project => (
                 <li
                   key={project.id}
@@ -196,7 +189,7 @@ export default function Projects() {
                       type="button"
                       onClick={() => setActive(project)}
                       aria-label={`View full details for ${project.title}`}
-                      className="rounded text-left text-lg font-semibold text-white transition-colors duration-200 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+                      className="rounded text-left text-lg font-semibold text-ink transition-colors duration-200 hover:text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                     >
                       {project.title}
                       {placementOf(project.id) && (

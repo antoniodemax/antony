@@ -9,7 +9,7 @@ export default function SearchBar({ query, onChange }: { query: string; onChange
         value={value}
         onChange={e => { setValue(e.target.value); onChange(e.target.value) }}
         placeholder="Search articles, tags, categories..."
-        className="w-full px-4 py-3 rounded-lg bg-surface border border-white/8 text-white placeholder-muted/60"
+        className="w-full px-4 py-3 rounded-lg bg-surface border border-ink/8 text-ink placeholder-muted/60"
       />
     </div>
   )

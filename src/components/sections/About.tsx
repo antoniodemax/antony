@@ -47,7 +47,7 @@ function StatusBox({ status }: { status: EducationStatus }) {
         className="absolute inset-[1.5px]"
         style={{
           clipPath: 'polygon(4.4px 0, 0 4.4px, 0 100%, 100% 100%, 100% 0)',
-          background: 'linear-gradient(to top, rgba(226,180,92,0.38) 50%, #0B100E 50%)',
+          background: 'linear-gradient(to top, rgba(226,180,92,0.38) 50%, rgb(var(--surface)) 50%)',
         }}
       />
     </span>
@@ -115,13 +115,13 @@ I believe great technology requires more than writing code. It requires **proble
                           {education.filter(item => item.status === group).map(({ title, institution, status }) => (
                             <li
                               key={title}
-                              className="grid grid-cols-[auto_1fr] items-start gap-x-3.5 gap-y-1.5 border-t border-white/[0.07] py-4 sm:grid-cols-[auto_1fr_auto]"
+                              className="grid grid-cols-[auto_1fr] items-start gap-x-3.5 gap-y-1.5 border-t border-ink/[0.07] py-4 sm:grid-cols-[auto_1fr_auto]"
                             >
                               <span className="mt-0.5">
                                 <StatusBox status={status} />
                               </span>
                               <span className="min-w-0">
-                                <span className="block text-sm font-semibold leading-snug text-white">{title}</span>
+                                <span className="block text-sm font-semibold leading-snug text-ink">{title}</span>
                                 <span className="mt-0.5 block text-xs text-muted">{institution}</span>
                               </span>
                               <span

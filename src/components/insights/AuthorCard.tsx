@@ -2,11 +2,11 @@ import { FaLinkedinIn, FaTwitter, FaGithub } from 'react-icons/fa'
 
 export default function AuthorCard() {
   return (
-    <aside className="mt-12 rounded-3xl border border-white/10 bg-card p-6">
+    <aside className="mt-12 rounded-3xl border border-ink/10 bg-card p-6">
       <div className="flex items-center gap-4">
         <img src="/antony.jpg" alt="Antony Peter" className="h-16 w-16 rounded-full object-cover" />
         <div>
-          <p className="text-base font-semibold text-white">Antony Peter</p>
+          <p className="text-base font-semibold text-ink">Antony Peter</p>
           <p className="text-sm text-muted">Senior Full-Stack Software Engineer</p>
         </div>
       </div>
@@ -17,7 +17,7 @@ export default function AuthorCard() {
           target="_blank"
           rel="noreferrer"
           aria-label="LinkedIn"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-white transition hover:border-accent hover:bg-white/10"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-ink/10 bg-ink/5 text-ink transition hover:border-accent hover:bg-ink/10"
         >
           <FaLinkedinIn size={16} />
         </a>
@@ -26,7 +26,7 @@ export default function AuthorCard() {
           target="_blank"
           rel="noreferrer"
           aria-label="X"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-white transition hover:border-accent hover:bg-white/10"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-ink/10 bg-ink/5 text-ink transition hover:border-accent hover:bg-ink/10"
         >
           <FaTwitter size={16} />
         </a>
@@ -35,7 +35,7 @@ export default function AuthorCard() {
           target="_blank"
           rel="noreferrer"
           aria-label="GitHub"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-white transition hover:border-accent hover:bg-white/10"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-ink/10 bg-ink/5 text-ink transition hover:border-accent hover:bg-ink/10"
         >
           <FaGithub size={16} />
         </a>

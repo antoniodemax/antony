@@ -28,10 +28,10 @@ export default function CollapsibleCard({ id, label, summary, children }: Collap
     <motion.div
       className="rounded-3xl glass-surface transition-shadow duration-300"
       style={{
-        borderColor: 'rgba(143,203,155,0.30)',
+        borderColor: 'rgb(var(--accent) / 0.35)',
         boxShadow: open
-          ? '0 24px 80px rgba(0,0,0,0.22), 0 0 48px rgba(143,203,155,0.14)'
-          : '0 24px 80px rgba(0,0,0,0.22), 0 0 28px rgba(143,203,155,0.08)',
+          ? '0 24px 60px -28px rgb(38 48 20 / 0.32), 0 0 40px rgb(var(--accent) / 0.12)'
+          : '0 24px 60px -28px rgb(38 48 20 / 0.28), 0 0 24px rgb(var(--accent) / 0.07)',
       }}
       // Entered when the card's top edge is about a third of the way up the screen.
       viewport={{ margin: '0px 0px -30% 0px' }}

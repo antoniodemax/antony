@@ -2,34 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------------------------------------------------------------------
+   Palette: paper white, near-black ink and moss green.
+   Values are RGB triplets so Tailwind opacity modifiers keep working.
+   `.theme-ink` flips a subtree to the dark palette; the navigation and
+   footer use it so the logo keeps its original colours.
+   --------------------------------------------------------------------- */
 :root {
-  --app-bg: #050807;
-  --app-surface: #0B100E;
-  --app-card: #0B100E;
-  --app-text: #F5F7F5;
-  --app-muted: #6F7972;
-  --app-border: rgba(255,255,255,0.07);
-  --accent: #8FCB9B;
-  --accent-bg: rgba(143,203,155,0.1);
-  --accent-border: rgba(143,203,155,0.2);
-  --text-h: #F5F7F5;
-  --social-bg: rgba(255,255,255,0.08);
-  --shadow: 0 0 60px rgba(143,203,155,0.18);
+  --bg: 244 244 241;
+  --surface: 255 255 255;
+  --ink: 23 21 18;
+  --muted: 98 102 92;
+  --accent: 63 125 14;
+  --accent-light: 98 164 27;
+  --accent-dark: 44 90 10;
+  --on-accent: 255 255 255;
 }
 
-html[data-theme='light'] {
-  --app-bg: #fafafa;
-  --app-surface: #ffffff;
-  --app-card: #ffffff;
-  --app-text: #111111;
-  --app-muted: #6F7972;
-  --app-border: rgba(0,0,0,0.07);
-  --accent: #8FCB9B;
-  --accent-bg: rgba(143,203,155,0.1);
-  --accent-border: rgba(143,203,155,0.2);
-  --text-h: #111111;
-  --social-bg: rgba(0,0,0,0.08);
-  --shadow: 0 0 60px rgba(143,203,155,0.18);
+.theme-ink {
+  --bg: 18 20 15;
+  --surface: 27 30 23;
+  --ink: 244 244 241;
+  --muted: 163 171 153;
+  --accent: 143 203 155;
+  --accent-light: 167 221 178;
+  --accent-dark: 63 143 99;
+  --on-accent: 18 20 15;
+  color: rgb(var(--ink));
 }
 
 @layer base {
@@ -38,47 +37,19 @@ html[data-theme='light'] {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
     min-height: 100vh;
     overflow-x: hidden;
-    background-color: var(--app-bg);
-    color: var(--app-text);
+    background-color: rgb(var(--bg));
+    color: rgb(var(--ink));
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    transition: background-color 0.2s ease, color 0.2s ease;
-    background-image:
-      radial-gradient(circle at 20% 10%, rgba(143,203,155,0.14), transparent 22%),
-      radial-gradient(circle at 85% 15%, rgba(143,203,155,0.08), transparent 18%);
   }
 
-  .bg-bg {
-    background-color: var(--app-bg) !important;
-  }
-
-  .bg-surface {
-    background-color: var(--app-surface) !important;
-  }
-
-  .bg-card {
-    background-color: var(--app-card) !important;
-  }
-
-  [class*='text-white'] {
-    color: var(--app-text) !important;
-  }
-
-  [class*='text-black'] {
-    color: var(--app-text) !important;
-  }
-
-  [class*='text-muted'] {
-    color: var(--app-muted) !important;
-  }
-
-  [class*='border-white/'] {
-    border-color: var(--app-border) !important;
+  h1, h2, h3 {
+    font-family: 'Outfit', 'Inter', system-ui, sans-serif;
   }
 
   * {
@@ -86,8 +57,8 @@ html[data-theme='light'] {
   }
 
   ::selection {
-    background-color: rgba(143,203,155,0.24);
-    color: #ffffff;
+    background-color: rgb(var(--accent) / 0.22);
+    color: rgb(var(--ink));
   }
 
   /* Scrollbar */
@@ -95,29 +66,14 @@ html[data-theme='light'] {
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--app-bg);
+    background: rgb(var(--bg));
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(255,255,255,0.14);
+    background: rgb(var(--ink) / 0.18);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255,255,255,0.25);
-  }
-
-  .hero-decor {
-    background-image:
-      radial-gradient(circle at 12% 20%, rgba(143,203,155,0.18), transparent 0%),
-      radial-gradient(circle at 80% 20%, rgba(143,203,155,0.12), transparent 0%),
-      linear-gradient(180deg, rgba(255,255,255,0.02), transparent 55%);
-  }
-
-  .glass-surface {
-    background-color: rgba(16,22,18,0.54);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(255,255,255,0.08);
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+    background: rgb(var(--ink) / 0.32);
   }
 }
 
@@ -130,13 +86,9 @@ html[data-theme='light'] {
 
 @layer components {
   /* ---------------------------------------------------------------------
-     Buttons: cut-corner signature shape, three variants, three sizes.
-     The outline is painted with background gradients (not `border`) so
-     the clip-path cannot clip it away. Outer shadows are clipped by
-     clip-path, so feedback uses fill, lift and inner light instead.
+     Buttons: pills, three variants, three sizes.
      --------------------------------------------------------------------- */
   .btn {
-    --cut: 10px;
     --btn-border: transparent;
     position: relative;
     display: inline-flex;
@@ -144,17 +96,16 @@ html[data-theme='light'] {
     justify-content: center;
     gap: 0.5rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.005em;
     line-height: 1;
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
     text-decoration: none;
-    border: 0;
-    border-radius: 0;
+    border: 1px solid var(--btn-border);
+    border-radius: 9999px;
     outline: none;
     -webkit-tap-highlight-color: transparent;
-    clip-path: polygon(var(--cut) 0, 0 var(--cut), 0 100%, 100% 100%, 100% 0);
     transition:
       background-color 0.2s ease,
       color 0.2s ease,
@@ -167,78 +118,54 @@ html[data-theme='light'] {
     flex-shrink: 0;
   }
 
-  .btn-sm { --cut: 8px;  height: 2.5rem; padding: 0 1.125rem; font-size: 0.8125rem; }
-  .btn-md { --cut: 10px; height: 3rem;   padding: 0 1.5rem;   font-size: 0.875rem; }
-  .btn-lg { --cut: 12px; height: 3.5rem; padding: 0 2rem;     font-size: 0.9375rem; }
+  .btn-sm { height: 2.5rem; padding: 0 1.25rem;  font-size: 0.8125rem; }
+  .btn-md { height: 3rem;   padding: 0 1.625rem; font-size: 0.875rem; }
+  .btn-lg { height: 3.5rem; padding: 0 2rem;     font-size: 0.9375rem; }
 
-  /* Primary: solid brand green, dark label for contrast, soft top light. */
+  /* Primary: solid moss. */
   .btn-primary {
-    color: #050807;
-    background-color: #8FCB9B;
-    background-image: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0) 55%);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.35),
-      inset 0 -1px 0 rgba(0,0,0,0.12);
+    color: rgb(var(--on-accent));
+    background-color: rgb(var(--accent));
+    box-shadow: 0 10px 24px -12px rgb(var(--accent) / 0.7);
   }
   .btn-primary:hover {
-    background-color: #A7DDB2;
+    background-color: rgb(var(--accent-dark));
     transform: translateY(-1px);
   }
   .btn-primary:active {
-    background-color: #7FBF8C;
     transform: translateY(0);
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.18);
+    box-shadow: none;
   }
 
-  /* Secondary: 1px green outline that follows the cut corner, faint tint. */
+  /* Secondary: hairline outline, as on the reference pills. */
   .btn-secondary {
-    --btn-border: rgba(143,203,155,0.45);
-    color: var(--app-text);
-    background-color: rgba(143,203,155,0.04);
-    background-image:
-      linear-gradient(135deg, transparent 50%, var(--btn-border) 50%, var(--btn-border) calc(50% + 1.2px), transparent calc(50% + 1.2px)),
-      linear-gradient(var(--btn-border), var(--btn-border)),
-      linear-gradient(var(--btn-border), var(--btn-border)),
-      linear-gradient(var(--btn-border), var(--btn-border)),
-      linear-gradient(var(--btn-border), var(--btn-border));
-    background-repeat: no-repeat;
-    background-size:
-      var(--cut) var(--cut),
-      1px calc(100% - var(--cut)),
-      calc(100% - var(--cut)) 1px,
-      1px 100%,
-      100% 1px;
-    background-position: 0 0, 0 100%, 100% 0, 100% 0, 0 100%;
+    --btn-border: rgb(var(--ink) / 0.28);
+    color: rgb(var(--ink));
+    background-color: transparent;
   }
   .btn-secondary:hover {
-    --btn-border: #8FCB9B;
-    color: #A7DDB2;
-    background-color: rgba(143,203,155,0.12);
+    --btn-border: rgb(var(--accent));
+    color: rgb(var(--accent));
+    background-color: rgb(var(--accent) / 0.07);
     transform: translateY(-1px);
   }
   .btn-secondary:active {
-    background-color: rgba(143,203,155,0.18);
+    background-color: rgb(var(--accent) / 0.12);
     transform: translateY(0);
   }
 
   /* Ghost: text-only, for low-emphasis actions. */
   .btn-ghost {
-    color: var(--app-muted);
+    color: rgb(var(--muted));
     background-color: transparent;
   }
   .btn-ghost:hover {
-    color: #8FCB9B;
-    background-color: rgba(143,203,155,0.08);
+    color: rgb(var(--accent));
+    background-color: rgb(var(--accent) / 0.08);
   }
 
-  /* Keyboard focus: inset rings survive the clip-path. */
   .btn:focus-visible {
-    box-shadow: inset 0 0 0 2px #8FCB9B;
-  }
-  .btn-primary:focus-visible {
-    box-shadow:
-      inset 0 0 0 2px #050807,
-      inset 0 0 0 4px #A7DDB2;
+    box-shadow: 0 0 0 2px rgb(var(--bg)), 0 0 0 4px rgb(var(--accent));
   }
 
   .btn:disabled,
@@ -258,75 +185,68 @@ html[data-theme='light'] {
 }
 
 @layer utilities {
-  .text-gradient {
-    background: linear-gradient(135deg, #ffffff 0%, #d7c6a3 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .border-subtle {
+    border: 1px solid rgb(var(--ink) / 0.08);
   }
 
-  .border-subtle {
-    border: 1px solid rgba(255, 255, 255, 0.08);
+  /* Cards: white, softly lifted off the paper. */
+  .glass-surface {
+    background-color: rgb(var(--surface) / 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgb(var(--ink) / 0.07);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.7) inset,
+      0 24px 60px -28px rgb(38 48 20 / 0.28);
   }
 
   .glass {
-    background-color: rgba(255,255,255,0.06);
+    background-color: rgb(var(--surface) / 0.7);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(255,255,255,0.12);
+    border: 1px solid rgb(var(--ink) / 0.10);
   }
 
   .glass-soft {
-    background-color: rgba(255,255,255,0.04);
+    background-color: rgb(var(--surface) / 0.5);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid rgb(var(--ink) / 0.08);
   }
 
   .glass-float {
-    box-shadow: 0 30px 80px rgba(0,0,0,0.22);
+    box-shadow: 0 30px 70px -30px rgb(38 48 20 / 0.3);
   }
 
-  .hero-decor {
+  /* Page backdrop: paper with soft moss growing in from the edges. */
+  .moss-backdrop {
+    background-color: rgb(var(--bg));
     background-image:
-      radial-gradient(circle at 12% 20%, rgba(143,203,155,0.18), transparent 0%),
-      radial-gradient(circle at 80% 20%, rgba(143,203,155,0.12), transparent 0%),
-      linear-gradient(180deg, rgba(255,255,255,0.02), transparent 55%);
+      radial-gradient(38rem 30rem at 88% 4%, rgb(124 176 48 / 0.30), transparent 68%),
+      radial-gradient(30rem 26rem at 4% 38%, rgb(98 164 27 / 0.16), transparent 70%),
+      radial-gradient(34rem 28rem at 96% 72%, rgb(143 203 155 / 0.22), transparent 70%),
+      radial-gradient(26rem 22rem at 12% 96%, rgb(98 164 27 / 0.14), transparent 70%);
   }
 
-  .ambient-video {
-    opacity: 0.82;
-    filter: saturate(0.85) brightness(0.75) contrast(0.96) blur(0.2px);
-    transform: scale(1.03);
-    transition: opacity 0.35s ease;
-  }
-
-  .ambient-video-overlay {
-    background: linear-gradient(180deg, rgba(5,8,7,0.56), rgba(5,8,7,0.64) 30%, rgba(5,8,7,0.52) 100%);
-    mix-blend-mode: normal;
-  }
-
-  .glass-surface {
-    background-color: rgba(16, 22, 18, 0.54);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+  /* Organic moss shape that sits behind the hero portrait. */
+  .moss-blob {
+    background:
+      radial-gradient(circle at 32% 28%, #9ccb4a 0%, #6aa826 38%, #3f7d0e 72%, #2c5a0a 100%);
+    border-radius: 58% 42% 47% 53% / 46% 55% 45% 54%;
+    box-shadow: inset -24px -30px 60px rgb(20 40 4 / 0.35), 0 40px 80px -30px rgb(44 90 10 / 0.55);
   }
 
   .hero-portrait {
     display: block;
     max-width: 100%;
     height: auto;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.28);
-    border-radius: 0;
-    transition: box-shadow 0.25s ease, transform 0.25s ease;
+    filter: drop-shadow(0 22px 26px rgb(20 30 8 / 0.30));
+    transition: transform 0.25s ease;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .hero-portrait:hover {
       transform: translateY(-6px);
-      box-shadow: 0 28px 80px rgba(0,0,0,0.30);
     }
   }
 
