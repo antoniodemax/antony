@@ -3,7 +3,6 @@ import Footer from './components/layout/Footer'
 import Hero from './components/sections/Hero'
 import Projects from './components/sections/Projects'
 import Services from './components/sections/Services'
-import RateCard from './components/sections/RateCard'
 import WhyMe from './components/sections/WhyMe'
 import About from './components/sections/About'
 import Awards from './components/sections/Awards'
@@ -76,7 +75,6 @@ export default function App() {
                 <Awards />        {/* hackathon results — under About, not in the nav */}
                 <TechStack />     {/* skills — under About */}
                 <Services />      {/* Services */}
-                <RateCard />      {/* Rates — prices live here, not on the service cards */}
                 <WhyMe />         {/* supports Services */}
                 <Projects />      {/* Work */}
                 <FAQ />           {/* before Contact */}

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Check, Clock } from 'lucide-react'
+import { Check, Clock, FileText } from 'lucide-react'
 import SectionHeader from '../ui/SectionHeader'
 import { services } from '../../data/services'
 
@@ -88,16 +88,18 @@ export default function Services() {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="mt-10 max-w-3xl mx-auto text-center"
         >
-          <p className="text-sm text-muted/60 leading-relaxed">
-            Starting prices are on the{' '}
-            <a
-              href="#rates"
-              onClick={e => { e.preventDefault(); document.querySelector('#rates')?.scrollIntoView({ behavior: 'smooth' }) }}
-              className="text-accent font-semibold hover:text-white"
-            >
-              rate card
-            </a>
-            . Need something beyond these services? Custom software solutions are quoted individually based on your requirements.{' '}
+          {/* Prices are kept off the page: the rate card opens as a PDF in a new tab. */}
+          <a
+            href="/rate-card.pdf"
+            target="_blank"
+            rel="noopener"
+            className="btn btn-secondary btn-sm gap-2"
+          >
+            <FileText size={16} aria-hidden="true" />
+            View rate card
+          </a>
+          <p className="mt-6 text-sm text-muted/60 leading-relaxed">
+            Need something beyond these services? Custom software solutions are quoted individually based on your requirements.{' '}
             <a
               href="#contact"
               onClick={e => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}
