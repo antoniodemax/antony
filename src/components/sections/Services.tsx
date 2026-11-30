@@ -1,14 +1,9 @@
 import { motion } from 'framer-motion'
-import { useState } from 'react'
 import { Check, Clock } from 'lucide-react'
 import SectionHeader from '../ui/SectionHeader'
-import Button from '../ui/Button'
 import { services } from '../../data/services'
 
 function ServiceCard({ service, index }: { service: typeof services[0]; index: number }) {
-  const [showInvestment, setShowInvestment] = useState(false);
-  const [selectedCurrency, setSelectedCurrency] = useState<'kes' | 'usd' | null>(null);
-  const hasInvestment = !!service.kes && !!service.usd;
   const hasTimeline = !!service.timeline;
   const hasFeatures = !!service.features && service.features.length > 0;
 
@@ -29,70 +24,6 @@ function ServiceCard({ service, index }: { service: typeof services[0]; index: n
           </h3>
           <p className="text-sm text-muted leading-relaxed min-h-[3.5rem]">{service.description}</p>
         </div>
-
-        {hasInvestment && (
-          <motion.div
-            key="investment"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
-          >
-            {showInvestment ? (
-              <>
-                <div className="rounded-[1.5rem] border border-accent/20 bg-bg/70 p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]">
-                  <p className="text-[11px] uppercase tracking-[0.35em] text-muted/60">Investment</p>
-                  <div className="flex gap-4">
-                    <button
-                      className={`px-3 py-2 text-sm font-medium rounded-full ${selectedCurrency === 'kes' ? 'bg-accent/20 text-accent' : 'bg-transparent text-white/80 hover:bg-accent/10'}`}
-                      onClick={() => setSelectedCurrency('kes')}
-                    >
-                      KES
-                    </button>
-                    <button
-                      className={`px-3 py-2 text-sm font-medium rounded-full ${selectedCurrency === 'usd' ? 'bg-accent/20 text-accent' : 'bg-transparent text-white/80 hover:bg-accent/10'}`}
-                      onClick={() => setSelectedCurrency('usd')}
-                    >
-                      USD
-                    </button>
-                  </div>
-                  {selectedCurrency && (
-                    <motion.div
-                      key={selectedCurrency}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <p className="mt-4 text-3xl font-bold text-white tracking-tight">
-                        {selectedCurrency === 'kes' ? service.kes : service.usd}
-                      </p>
-                    </motion.div>
-                  )}
-                </div>
-                <button
-                  onClick={() => setShowInvestment(false)}
-                  className="mt-2 text-sm text-accent/80 hover:text-accent underline"
-                  aria-label="Hide investment"
-                >
-                  Hide Investment
-                </button>
-              </>
-            ) : (
-              <Button
-                as="button"
-                variant="secondary"
-                size="sm"
-                onClick={() => setShowInvestment(true)}
-                className="w-auto self-start"
-                aria-expanded={false}
-                aria-controls="investment-details"
-              >
-                View Investment →
-              </Button>
-            )}
-          </motion.div>
-        )}
 
         {hasTimeline && (
           <div className="inline-flex items-center gap-3 rounded-[1.5rem] border border-accent/15 bg-accent/10 px-4 py-3">
@@ -158,10 +89,15 @@ export default function Services() {
           className="mt-10 max-w-3xl mx-auto text-center"
         >
           <p className="text-sm text-muted/60 leading-relaxed">
-            Every project is unique. The prices above represent starting estimates and may vary depending on project scope, complexity, integrations, timelines, and business requirements. Following the discovery session, you'll receive a detailed proposal outlining the final investment and delivery schedule.
-          </p>
-          <p className="mt-4 text-sm text-muted/60 leading-relaxed">
-            Need something beyond these packages? Custom software solutions are quoted individually based on your requirements.{' '}
+            Starting prices are on the{' '}
+            <a
+              href="#rates"
+              onClick={e => { e.preventDefault(); document.querySelector('#rates')?.scrollIntoView({ behavior: 'smooth' }) }}
+              className="text-accent font-semibold hover:text-white"
+            >
+              rate card
+            </a>
+            . Need something beyond these services? Custom software solutions are quoted individually based on your requirements.{' '}
             <a
               href="#contact"
               onClick={e => { e.preventDefault(); document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' }) }}

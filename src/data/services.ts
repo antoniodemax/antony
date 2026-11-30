@@ -2,10 +2,6 @@ export interface Service {
   id: string
   title: string
   description: string
-  kes: string
-  usd?: string
-  pricingType: 'starting' | 'custom'
-  buttonLabel: string
   features: string[]
   timeline: string
   timelineNote?: string
@@ -17,10 +13,6 @@ export const services: Service[] = [
     id: 'basic-websites',
     title: 'Basic Websites',
     description: 'Professional, responsive websites for individuals, startups, and small businesses.',
-    kes: 'KES 30,000',
-    usd: 'Approx. USD 230',
-    pricingType: 'starting',
-    buttonLabel: 'View Investment',
     features: [],
     timeline: '',
     recommended: false,
@@ -29,10 +21,6 @@ export const services: Service[] = [
     id: 'backend-development',
     title: 'Backend Development',
     description: 'Secure APIs, databases, authentication, business logic, and reliable backend systems.',
-    kes: 'KES 90,000',
-    usd: 'Approx. USD 690',
-    pricingType: 'starting',
-    buttonLabel: 'View Investment',
     features: [],
     timeline: '',
     recommended: false,
@@ -41,10 +29,6 @@ export const services: Service[] = [
     id: 'custom-web-development',
     title: 'Custom Web Development',
     description: 'Purpose-built web applications tailored to specific business requirements and workflows.',
-    kes: 'KES 150,000',
-    usd: 'Approx. USD 1,150',
-    pricingType: 'starting',
-    buttonLabel: 'View Investment',
     features: [],
     timeline: '',
     recommended: false,
@@ -53,10 +37,6 @@ export const services: Service[] = [
     id: 'cybersecurity-services',
     title: 'Cybersecurity Services',
     description: 'Threat analysis, system safeguards, network defense, resource security, and other cybersecurity services.',
-    kes: 'Custom Quote',
-    usd: 'Custom Quote',
-    pricingType: 'custom',
-    buttonLabel: 'View Investment',
     features: [],
     timeline: '',
     recommended: false,
@@ -65,10 +45,14 @@ export const services: Service[] = [
     id: 'ai-integrations',
     title: 'AI Integrations',
     description: 'Practical AI capabilities integrated into applications and workflows to automate processes and create smarter experiences.',
-    kes: 'KES 60,000',
-    usd: 'Approx. USD 460',
-    pricingType: 'starting',
-    buttonLabel: 'View Investment',
+    features: [],
+    timeline: '',
+    recommended: false,
+  },
+  {
+    id: 'ai-tech-training',
+    title: 'AI & Tech Training',
+    description: 'Practical one-on-one sessions and team workshops on using AI and modern tech tools in everyday work.',
     features: [],
     timeline: '',
     recommended: false,
@@ -77,10 +61,6 @@ export const services: Service[] = [
     id: 'technology-consulting',
     title: 'Technology Consulting',
     description: 'Technical guidance covering architecture, technology decisions, product development, and digital solutions.',
-    kes: 'Custom Quote',
-    usd: 'Custom Quote',
-    pricingType: 'custom',
-    buttonLabel: 'View Investment',
     features: [],
     timeline: '',
     recommended: false,
