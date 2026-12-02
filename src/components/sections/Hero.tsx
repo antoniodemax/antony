@@ -28,7 +28,12 @@ export default function Hero() {
               </h1>
 
               <p className="max-w-xl text-base sm:text-lg leading-relaxed text-muted">
-                Full-Stack Software Engineer • AI  • CyberSecurity Analyst
+                <span className="block font-medium text-ink">
+                  Full-Stack Software Engineer | AI Engineer | Cybersecurity Analyst
+                </span>
+                <span className="mt-2 block">
+                  Building secure products with AI agents | MCP · Agentic Development · AI Training
+                </span>
               </p>
             </motion.div>
 
@@ -63,7 +68,7 @@ export default function Hero() {
               src="/portrait.webp"
               width={342}
               height={730}
-              alt="Antony Peter — Full-Stack Software Engineer"
+              alt="Antony Peter — Full-Stack Software Engineer, AI Engineer and Cybersecurity Analyst"
               fetchPriority="high"
               decoding="async"
               className="hero-portrait relative mx-auto h-[320px] w-auto object-top sm:h-[420px] lg:h-[500px]"
