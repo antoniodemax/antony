@@ -148,7 +148,7 @@ export const projects: Project[] = [
     image: '/projects/crevia.webp',
     title: 'Crevia',
     industry: 'B2B SaaS / Creative Economy',
-    tagline: 'The all-in-one business OS for creative professionals',
+    tagline: 'A brand studio building premium websites and digital platforms for Africa’s ambitious brands, with a community for founders',
     problem:
       'Creative agencies and independent consultants lacked a unified platform to manage contracts, invoicing, client communication, and compliance — relying on fragmented, expensive tools.',
     outcome:
