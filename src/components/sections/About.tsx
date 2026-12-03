@@ -7,7 +7,8 @@ import CollapsibleCard from '../ui/CollapsibleCard'
 
 type EducationStatus = 'done' | 'in-progress'
 
-const education: { title: string; institution: string; status: EducationStatus }[] = [
+// `credential` links the title to the public badge or certificate, where one exists.
+const education: { title: string; institution: string; status: EducationStatus; credential?: string }[] = [
   { title: 'Software Engineering', institution: 'Moringa School', status: 'done' },
   { title: 'Cyber Security', institution: 'Cisco Networking Academy', status: 'done' },
   { title: 'AI Prompt Engineering', institution: 'Cisco Networking Academy', status: 'done' },
@@ -15,6 +16,12 @@ const education: { title: string; institution: string; status: EducationStatus }
   { title: 'CyberOps Associate', institution: 'Cisco Networking Academy', status: 'in-progress' },
   { title: 'AI Fluency: Framework & Foundations', institution: 'Anthropic', status: 'in-progress' },
   { title: 'MCP: Advanced Topics', institution: 'Anthropic', status: 'done' },
+  {
+    title: 'Introduction to Generative AI',
+    institution: 'Google Cloud',
+    status: 'done',
+    credential: 'https://www.skills.google/public_profiles/64463086-d4fa-4867-a855-b0a9dcd366e1/badges/29378284',
+  },
   { title: '100 Days of Code: Web Development Bootcamp', institution: 'Udemy', status: 'done' },
 ]
 
@@ -112,7 +119,7 @@ I believe great technology requires more than writing code. It requires **proble
                     <div className="grid px-5 pb-3 sm:px-7 md:grid-cols-2 md:gap-x-12">
                       {(['done', 'in-progress'] as const).map(group => (
                         <ul key={group}>
-                          {education.filter(item => item.status === group).map(({ title, institution, status }) => (
+                          {education.filter(item => item.status === group).map(({ title, institution, status, credential }) => (
                             <li
                               key={title}
                               className="grid grid-cols-[auto_1fr] items-start gap-x-3.5 gap-y-1.5 border-t border-ink/[0.07] py-4 sm:grid-cols-[auto_1fr_auto]"
@@ -121,7 +128,19 @@ I believe great technology requires more than writing code. It requires **proble
                                 <StatusBox status={status} />
                               </span>
                               <span className="min-w-0">
-                                <span className="block text-sm font-semibold leading-snug text-ink">{title}</span>
+                                {credential ? (
+                                  <a
+                                    href={credential}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`${title}: view badge (opens in a new tab)`}
+                                    className="block text-sm font-semibold leading-snug text-ink underline decoration-accent/40 underline-offset-4 transition-colors duration-200 hover:text-accent"
+                                  >
+                                    {title}
+                                  </a>
+                                ) : (
+                                  <span className="block text-sm font-semibold leading-snug text-ink">{title}</span>
+                                )}
                                 <span className="mt-0.5 block text-xs text-muted">{institution}</span>
                               </span>
                               <span
