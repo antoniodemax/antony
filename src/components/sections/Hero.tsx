@@ -23,8 +23,8 @@ export default function Hero() {
         <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] py-20 lg:py-28">
           <motion.div variants={container} initial="initial" animate="animate" className="space-y-10 sm:space-y-12">
             <motion.div variants={item} className="space-y-8 max-w-xl sm:max-w-2xl">
-              <h1 className="text-3xl sm:text-4xl lg:text-6xl font-medium tracking-[-0.03em] leading-tight sm:leading-[1.08] text-ink">
-                <span className="text-accent">Engineering threat-resistant,</span> scalable software and intelligent AI solutions
+              <h1 className="text-3xl sm:text-4xl lg:text-6xl font-medium tracking-[-0.03em] leading-tight sm:leading-[1.08] text-ink [text-wrap:balance]">
+                <span className="text-accent">Secure, intelligent technology</span> for anyone ready to build, grow or learn
               </h1>
 
               <p className="max-w-xl text-base sm:text-lg leading-relaxed text-muted">
