@@ -35,6 +35,22 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/simpleHacker0893/Nimmi-Front-desk-outreach',
   },
   {
+    id: 'naya-health',
+    image: '/projects/naya-health.webp',
+    title: 'Naya Health',
+    industry: 'HealthTech / Hospital Operations',
+    tagline: 'Every lab test, accounted for. From the doctor\'s order to the patient\'s phone.',
+    problem:
+      'Patients queue at reception to ask if their result is ready, reception phones the lab to find out, and a test that stalls stays unnoticed until a patient complains. Most hospital systems also let billing or pharmacy read clinical notes they have no reason to see.',
+    outcome:
+      'Naya Health takes our Nimmi hackathon build and turns it into a product any hospital can pilot. Each lab test moves through seven steps, from ordered and paid to verified and ready for the patient, and tests that run past their turnaround time or drop out of the flow are listed for staff without anyone asking. Reception, nurses, doctors, the lab, accounts, pharmacy and patients each get their own screen, opened on the question that role is asked most. Reception and accounts see only the step, never the value, because the server never sends it to them. Sensitive tests show as "Confidential test" outside the care team, and no admin role can read results. Every view, including refused attempts, is written to an access log whose sealed entries form a tamper-evident chain. Patients follow their own tests on a phone and open a released result with a one-time code. It runs on synthetic data only and is built as a light, installable web app for low-end Android phones on slow mobile data.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Clerk', 'Prisma', 'Neon Postgres', 'PWA', 'Vitest', 'Vercel'],
+    color: '#0B6E79',
+    gradient: 'from-teal-500/30 via-cyan-400/20 to-rose-400/30',
+    liveUrl: 'https://nayahealth1.vercel.app/',
+    githubUrl: 'https://github.com/antoniodemax/NayaHealth',
+  },
+  {
     id: 'venture-route',
     image: '/projects/venture-route.webp',
     title: 'Venture Route',
