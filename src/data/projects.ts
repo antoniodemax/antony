@@ -39,7 +39,7 @@ export const projects: Project[] = [
     image: '/projects/naya-health.webp',
     title: 'Naya Health',
     industry: 'HealthTech / Hospital Operations',
-    tagline: 'Every lab test, accounted for. From the doctor\'s order to the patient\'s phone.',
+    tagline: 'Every lab test, accounted for.',
     problem:
       'Patients queue at reception to ask if their result is ready, reception phones the lab to find out, and a test that stalls stays unnoticed until a patient complains. Most hospital systems also let billing or pharmacy read clinical notes they have no reason to see.',
     outcome:
