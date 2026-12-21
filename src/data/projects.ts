@@ -51,6 +51,22 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/antoniodemax/NayaHealth',
   },
   {
+    id: 'opportunity-os',
+    image: '/projects/opportunity-os.webp',
+    title: 'Opportunity OS',
+    industry: 'Careers / AI Agent',
+    tagline: 'My personal job search agent, and I decide every application.',
+    problem:
+      'Job hunting from Kenya means checking many boards, reading every posting to see if it is open to someone in Nairobi, and guessing how well you fit. Most "remote" roles turn out to be US-only, and tools that auto-apply send applications in your name that you never checked.',
+    outcome:
+      'My personal agent that finds jobs in Kenya, East Africa and remote roles, ranks them against my profile and explains every match, while I decide every application. Each job gets a 0 to 100 fit score that shows which skills matched, which are missing and the line in the posting it came from. Eligibility is checked separately: a US-only remote role is marked not eligible, and a posting that does not say where applicants can live is marked unknown instead of guessed. There is no auto-apply. Accounts are isolated by Postgres row-level security, sessions use HttpOnly cookies with CSRF protection under a strict Content Security Policy, and every scraped description is treated as untrusted. About 1,900 backend tests and 190 frontend tests. The live demo runs the real frontend on sample data in the browser.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Python', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Docker', 'GitHub Actions', 'Vercel'],
+    color: '#0F5E83',
+    gradient: 'from-sky-500/30 via-cyan-300/20 to-slate-400/30',
+    liveUrl: 'https://opportunityos-five.vercel.app/',
+    githubUrl: 'https://github.com/antoniodemax/opportunityOS',
+  },
+  {
     id: 'venture-route',
     image: '/projects/venture-route.webp',
     title: 'Venture Route',
